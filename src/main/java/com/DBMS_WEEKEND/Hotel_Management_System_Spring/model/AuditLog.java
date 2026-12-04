@@ -34,9 +34,9 @@ public class AuditLog {
     @Column(name = "changed_at", nullable = false)
     private LocalDateTime changedAt;
 
-    @Column(name = "old_values", columnDefinition = "NVARCHAR(MAX)")
+    @Column(name = "old_values", length = 10000)
     private String oldValues;
 
-    @Column(name = "new_values", columnDefinition = "NVARCHAR(MAX)")
+    @Column(name = "new_values", length = 10000)
     private String newValues;
 }

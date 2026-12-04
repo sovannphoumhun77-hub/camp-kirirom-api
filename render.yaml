@@ -5,12 +5,10 @@ services:
     plan: free
     autoDeploy: true
     envVars:
-      - key: SPRING_DATASOURCE_URL
+      - key: DATABASE_URL
         sync: false
-      - key: SPRING_DATASOURCE_USERNAME
-        sync: false
-      - key: SPRING_DATASOURCE_PASSWORD
-        sync: false
+      - key: SPRING_JPA_DDL_AUTO
+        value: update
       - key: APP_JWT_SECRET
         generateValue: true
       - key: APP_R2_ENDPOINT

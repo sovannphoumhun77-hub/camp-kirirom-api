@@ -43,7 +43,7 @@ public class PropertyListing {
     @Column(name = "image_url", length = 500)
     private String imageUrl;
 
-    @Column(name = "gallery_urls", columnDefinition = "NVARCHAR(MAX)")
+    @Column(name = "gallery_urls", length = 10000)
     private String galleryUrls;
 
     @Column(length = 300)
