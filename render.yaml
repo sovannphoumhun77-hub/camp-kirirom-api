@@ -28,4 +28,4 @@ services:
       - key: SPRING_MAIL_PASSWORD
         sync: false
       - key: APP_CORS_ORIGINS
-        value: "http://localhost:*,https://*.vercel.app,https://*.netlify.app,https://*.pages.dev,https://*.github.io"
+        value: "http://localhost:*,https://*.onrender.com,https://*.vercel.app,https://*.netlify.app,https://*.pages.dev,https://*.github.io"

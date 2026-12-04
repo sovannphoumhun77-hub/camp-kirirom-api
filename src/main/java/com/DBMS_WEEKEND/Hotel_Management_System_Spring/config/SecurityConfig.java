@@ -32,7 +32,7 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    @Value("${app.cors.allowed-origins:http://localhost:*,https://*.vercel.app,https://*.netlify.app,https://*.pages.dev,https://*.github.io}")
+    @Value("${app.cors.allowed-origins:http://localhost:*,https://*.onrender.com,https://*.vercel.app,https://*.netlify.app,https://*.pages.dev,https://*.github.io}")
     private String allowedOriginsRaw;
 
     @Bean
