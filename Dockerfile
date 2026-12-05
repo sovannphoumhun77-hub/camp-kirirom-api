@@ -10,4 +10,4 @@ WORKDIR /app
 COPY --from=build /app/target/*.war app.war
 EXPOSE 8080
 ENV PORT=8080
-ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.war"]
+ENTRYPOINT ["java", "-Xmx360m", "-XX:+UseSerialGC", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.war"]

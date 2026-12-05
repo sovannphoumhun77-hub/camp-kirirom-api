@@ -30,10 +30,17 @@ public class Payment {
     @Column(name = "payment_method", nullable = false, length = 30)
     private String paymentMethod;
 
-    @Column(name = "payment_date", nullable = false, insertable = false, updatable = false)
+    @Column(name = "payment_date", nullable = false, updatable = false)
     private LocalDateTime paymentDate;
 
     @Column(name = "status", nullable = false, length = 20)
     @Builder.Default
     private String status = "COMPLETED";
+
+    @PrePersist
+    protected void onCreate() {
+        if (paymentDate == null) {
+            paymentDate = LocalDateTime.now();
+        }
+    }
 }

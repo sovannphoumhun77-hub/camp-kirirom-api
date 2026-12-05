@@ -39,4 +39,11 @@ public class AuditLog {
 
     @Column(name = "new_values", columnDefinition = "NVARCHAR(MAX)")
     private String newValues;
+
+    @PrePersist
+    protected void onCreate() {
+        if (changedAt == null) {
+            changedAt = LocalDateTime.now();
+        }
+    }
 }
