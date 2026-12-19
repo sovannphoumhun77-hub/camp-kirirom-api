@@ -29,21 +29,23 @@ public class AuthService {
 
     @Transactional
     public AuthResponse register(RegisterRequest req) {
-        emailVerificationService.verifyPin(req.email(), req.pin());
+        String normalizedEmail = req.email().trim().toLowerCase();
 
         if (userRepository.existsByUsername(req.username())) {
             throw new BadRequestException("Username is already taken");
         }
-        if (userRepository.existsByEmail(req.email()) || guestRepository.existsByEmail(req.email())) {
+        if (userRepository.existsByEmail(normalizedEmail) || guestRepository.existsByEmail(normalizedEmail)) {
             throw new BadRequestException("Email is already registered");
         }
         if (guestRepository.existsByIdNumber(req.idNumber())) {
             throw new BadRequestException("ID number is already registered");
         }
 
+        emailVerificationService.verifyPin(normalizedEmail, req.pin());
+
         User user = User.builder()
                 .username(req.username())
-                .email(req.email())
+                .email(normalizedEmail)
                 .passwordHash(passwordEncoder.encode(req.password()))
                 .role("GUEST")
                 .isActive(true)
@@ -53,7 +55,7 @@ public class AuthService {
         Guest guest = Guest.builder()
                 .user(savedUser)
                 .fullName(req.fullName())
-                .email(req.email())
+                .email(normalizedEmail)
                 .phone(req.phone())
                 .idNumber(req.idNumber())
                 .build();
