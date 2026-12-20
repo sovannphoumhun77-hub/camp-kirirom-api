@@ -71,6 +71,25 @@ public class DataSeeder implements CommandLineRunner {
         seedCashierStaff("staff2", "staff2@camp.com", "Vanna Dara", "Cashier Desk 2 · Walk-In & Camping", "012100002");
         seedCashierStaff("staff3", "staff3@camp.com", "Borey Sok", "Cashier Desk 3 · Evening & Night Shift", "012100003");
         seedCashierStaff("staff4", "staff4@camp.com", "Chantrea Keo", "Cashier Desk 4 · VIP & Tour Packages", "012100004");
+
+        // Seed a ready-to-use demo Guest account for presentations
+        if (!userRepository.existsByUsername("guest")) {
+            User guestUser = userRepository.save(User.builder()
+                    .username("guest")
+                    .email("guest@camp.com")
+                    .passwordHash(passwordEncoder.encode("Guest123!"))
+                    .role("GUEST")
+                    .isActive(true)
+                    .build());
+
+            guestRepository.save(Guest.builder()
+                    .user(guestUser)
+                    .fullName("CAMP Demo Guest")
+                    .email("guest@camp.com")
+                    .phone("012999888")
+                    .idNumber("CAMP-GUEST-001")
+                    .build());
+        }
     }
 
     private Guest createDemoGuest(String username, String email, String fullName, String phone, String idNumber) {
